@@ -32,9 +32,9 @@ document.querySelectorAll('[data-project]').forEach((link) => {
 
 const timeline = document.querySelector('.process-timeline');
 
-if (timeline && 'IntersectionObserver' in window) {
-  const steps = Array.from(timeline.children);
-  let remaining = steps.length;
+if ('IntersectionObserver' in window) {
+  const motionTargets = document.querySelectorAll('.process-timeline > li, [data-motion]');
+  let remaining = motionTargets.length;
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -45,6 +45,6 @@ if (timeline && 'IntersectionObserver' in window) {
     if (!remaining) observer.disconnect();
   }, { threshold: 0.4, rootMargin: '0px 0px -12% 0px' });
 
-  timeline.dataset.animated = '';
-  steps.forEach((step) => observer.observe(step));
+  if (timeline) timeline.dataset.animated = '';
+  motionTargets.forEach((target) => observer.observe(target));
 }
