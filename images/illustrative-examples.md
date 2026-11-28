@@ -16,3 +16,9 @@ the website uses quality-84 WebP exports.
 Prompt summary: restrained explanatory product illustrations, generous margins,
 mechanically plausible objects, no people, machinery, text or futuristic styling.
 Keep the website labels identifying these as illustrative examples.
+
+On 28 November 2026, built-in ImageGen was used to revise the knob and desk
+holder. The edits preserved the original framing, colours and props, and
+replaced visible print layers with smooth satin-matte surfaces. The broken
+knob's fracture and detached chip were retained. Both outputs were exported
+as 1536 × 1024 WebP images.
