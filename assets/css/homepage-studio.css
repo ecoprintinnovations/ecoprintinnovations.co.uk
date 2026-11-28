@@ -237,6 +237,26 @@ h2 em {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .development-step.is-in-view {
+    animation: development-highlight 420ms ease-out;
+  }
+
+  .example.is-in-view {
+    animation: process-step-arrival 260ms ease-out both;
+  }
+
+  [data-motion]:nth-child(2).is-in-view {
+    animation-delay: 80ms;
+  }
+
+  [data-motion]:nth-child(3).is-in-view {
+    animation-delay: 160ms;
+  }
+
+  [data-motion]:nth-child(4).is-in-view {
+    animation-delay: 240ms;
+  }
+
   .process-timeline[data-animated] .process-marker {
     transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
   }
@@ -264,6 +284,11 @@ h2 em {
 @keyframes process-step-arrival {
   from { transform: translateY(6px); }
   to { transform: translateY(0); }
+}
+
+@keyframes development-highlight {
+  0%, 100% { border-color: #426355; }
+  35% { border-color: var(--lime); }
 }
 
 .materials-examples, .business-panel, form {
