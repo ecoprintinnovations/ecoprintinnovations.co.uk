@@ -236,6 +236,12 @@ h2 em {
   margin-top: 5px;
 }
 
+.process-timeline h3 a {
+  text-decoration: underline;
+  text-decoration-color: #8eab9c;
+  text-underline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .development-step.is-in-view {
     animation: development-highlight 420ms ease-out;
