@@ -11,6 +11,10 @@ const htmlByFile = Object.fromEntries(
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "assets", "css", "style.css"), "utf8");
 const js = fs.readFileSync(path.join(root, "assets", "js", "main.js"), "utf8");
+const homepageCss = fs.readFileSync(path.join(root, "assets", "css", "homepage.css"), "utf8");
+const businessHtml = htmlByFile["b2b-solutions.html"];
+const sustainabilityHtml = htmlByFile["sustainability-policy.html"];
+const formAction = (source) => source.match(/<form\b[^>]*\baction="([^"]+)"/i)?.[1];
 
 const allHtml = Object.values(htmlByFile).join("\n");
 const placeholderPattern = /\[(?:Insert|Your|Company|Email|Contact)[^\]]*\]|YOUR_|TODO|TBD/i;
@@ -79,38 +83,24 @@ const checks = [
   ["all dynamic year fallbacks show 2026", yearIssues.length === 0],
   ["year script updates every data-year element", js.includes("querySelectorAll('[data-year]')")],
   ["all image tags have descriptive alt text or intentional decorative blanks", failedImageAlts.length === 0],
-  ["homepage title targets UK B2B 3D printing prototypes jigs fixtures", /<title>[^<]*UK B2B 3D Printing[^<]*Prototypes[^<]*Jigs[^<]*Fixtures/i.test(html)],
-  ["homepage meta description targets UK B2B prototypes jigs fixtures", /<meta name="description" content="[^"]*UK B2B 3D printing[^"]*prototypes[^"]*jigs[^"]*fixtures/i.test(html)],
-  ["homepage explains custom parts in plain English", html.includes("Custom parts, prototypes and practical fixes.")],
-  ["homepage uses the required feasibility CTA", html.includes("Get a feasibility review")],
-  ["homepage welcomes non-technical enquiries", html.includes("Send us a photo, sketch, sample or design file") && html.includes("Tell us what you need")],
-  ["homepage presents all five B2B service categories", ["Rapid Prototyping", "Jigs &amp; Fixtures", "Replacement Parts", "Tooling Aids", "Small-Batch Production"].every((label) => html.includes(label))],
-  ["homepage contains evidence-led 2025 impact reporting", html.includes("2025 Impact Reporting") && html.includes("not published because the underlying measurements have not been independently assured")],
-  ["homepage has a responsive material comparison table", html.includes('class="material-table"') && css.includes(".material-table td::before")],
-  ["example applications do not imply verified customer outcomes", html.includes("hypothetical enquiries, not customer case studies") && !html.includes("Client industry") && !html.includes("Material used")],
-  ["B2B FAQ covers files lead times limitations and NDAs", ["Which file formats", "typical lead times", "safety-critical parts", "work under an NDA"].every((label) => html.includes(label))],
+  ["production homepage is indexable and canonical", !/noindex/i.test(html) && html.includes('rel="canonical" href="https://ecoprintinnovations.co.uk/"')],
+  ["homepage metadata describes the new service", /<title>[^<]*Product Design[^<]*Materials[^<]*Rapid Manufacturing/i.test(html) && /<meta\s+name="description"\s+content="[^"]*materials expertise[^"]*prototyping/i.test(html)],
+  ["homepage describes all five capabilities", ["Solve the problem", "Design the solution", "Choose the materials", "Prototype and refine", ">Manufacture<"].every((label) => html.includes(label))],
+  ["project routes match selectable topics", Array.from(html.matchAll(/data-project="([^"]+)"/g), (match) => match[1]).every((topic) => html.includes(`<option>${topic}</option>`)) && Array.from(html.matchAll(/data-project=/g)).length === 5],
+  ["impact reporting is accessible on its policy page", sustainabilityHtml.includes("2025 Impact Reporting") && sustainabilityHtml.includes("not published because the underlying measurements have not been independently assured")],
+  ["B2B page preserves the responsive material comparison", businessHtml.includes('class="material-table"') && css.includes(".material-table td::before")],
+  ["B2B FAQ covers files lead times limitations and NDAs", ["Which file formats", "typical lead times", "safety-critical parts", "work under an NDA"].every((label) => businessHtml.includes(label))],
   ["homepage schema includes Organization LocalBusiness and Service", ["Organization", "LocalBusiness", "Service"].every((type) => schemaTypes.has(type))],
   ["all pages have one h1 and logical heading levels", headingIssues.length === 0],
   ["all internal links and fragments resolve", internalLinkIssues.length === 0],
   ["all HTML image assets use SVG WebP or AVIF", nonModernImages.length === 0],
-  ["contact form has explicit success and error states", js.includes("is-success") && js.includes("is-error") && htmlByFile["contact.html"].includes("data-form-status")],
-  ["homepage has futuristic shell", html.includes('class="future-shell"')],
+  ["both enquiry forms use the same live endpoint and feedback", formAction(html) === "https://api.web3forms.com/submit" && formAction(html) === formAction(htmlByFile["contact.html"]) && js.includes("is-success") && js.includes("is-error") && [html, htmlByFile["contact.html"]].every((source) => source.includes("data-form-status"))],
+  ["homepage contains no mockup-only controls", !/preview your enquiry|website concept|local-only|<dialog\b/i.test(html)],
   ["homepage uses simple illustrative products", ["example-knob.webp", "example-bracket.webp", "example-holder.webp"].every((asset) => html.includes(asset))],
   ["homepage restores the established brand logo", html.includes("logo-brand.webp")],
   ["homepage labels examples honestly", html.includes("Illustrative examples, not completed customer projects")],
-  ["homepage no longer uses the apple or tree metaphor", !html.includes('class="apple-stage"') && !html.includes("story-tree-engineering.svg")],
-  ["homepage has B2B application development and impact pillars", html.includes('id="applications"') && html.includes('id="development"') && html.includes('id="impact"')],
-  ["homepage has mini case studies", html.includes('id="case-studies"')],
-  ["homepage has B2B story section", html.includes('id="b2b"')],
-  ["homepage has problem-to-solution section", html.includes('id="solutions"')],
-  ["homepage has capability matrix", html.includes('class="capability-grid"')],
-  ["homepage has delivery workflow", html.includes('id="workflow"')],
-  ["homepage has final conversion flow", html.includes('id="brief"')],
-  ["stylesheet defines future color tokens", css.includes("--void") && css.includes("--plasma")],
-  ["stylesheet defines the photographic hero", css.includes(".hero-media") && css.includes(".development-proof")],
-  ["stylesheet supports reduced motion", css.includes("@media (prefers-reduced-motion: reduce)")],
-  ["script handles scrolled header state", js.includes("is-scrolled")],
-  ["script staggers reveal children", js.includes("data-stagger")],
+  ["historic homepage fragments still resolve", ["applications", "solutions", "case-studies", "services", "development", "workflow", "b2b", "brief", "impact"].every((id) => html.includes(`id="${id}"`))],
+  ["both stylesheets support reduced motion", /prefers-reduced-motion:\s*reduce/.test(css) && /prefers-reduced-motion:\s*reduce/.test(homepageCss)],
 ];
 
 const failed = checks.filter(([, passed]) => !passed);
