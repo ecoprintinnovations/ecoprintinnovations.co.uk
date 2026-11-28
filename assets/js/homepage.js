@@ -29,3 +29,22 @@ document.querySelectorAll('[data-project]').forEach((link) => {
     projectType.value = link.dataset.project;
   });
 });
+
+const timeline = document.querySelector('.process-timeline');
+
+if (timeline && 'IntersectionObserver' in window) {
+  const steps = Array.from(timeline.children);
+  let remaining = steps.length;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in-view');
+      observer.unobserve(entry.target);
+      remaining -= 1;
+    });
+    if (!remaining) observer.disconnect();
+  }, { threshold: 0.4, rootMargin: '0px 0px -12% 0px' });
+
+  timeline.dataset.animated = '';
+  steps.forEach((step) => observer.observe(step));
+}
