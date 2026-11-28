@@ -184,6 +184,88 @@ h2 em {
   font-size: 18px;
 }
 
+.process-timeline {
+  --marker-size: 36px;
+  --marker-centre: 18px;
+}
+
+.process-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--marker-size) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 2.2vw, 24px);
+  padding: 0 0 28px;
+  margin: 0;
+  border: 0;
+}
+
+.process-timeline > li:not(:last-child)::before,
+.process-timeline > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--marker-centre);
+  inset-inline-start: calc(var(--marker-centre) - 1px);
+  width: 2px;
+  height: 100%;
+  background: #a8beb1;
+}
+
+.process-timeline > li:not(:last-child)::after {
+  background: var(--green);
+  transform-origin: top;
+}
+
+.process-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--marker-size);
+  height: var(--marker-size);
+  border: 1px solid var(--green);
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.process-timeline h3 {
+  margin-top: 5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .process-timeline[data-animated] .process-marker {
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  }
+
+  .process-timeline[data-animated] > li:not(.is-in-view) .process-marker {
+    border-color: #a8beb1;
+    background: var(--sage);
+    color: var(--green);
+  }
+
+  .process-timeline[data-animated] > li:not(:last-child)::after {
+    transform: scaleY(0);
+    transition: transform 300ms ease;
+  }
+
+  .process-timeline[data-animated] > li.is-in-view:not(:last-child)::after {
+    transform: scaleY(1);
+  }
+
+  .process-timeline[data-animated] > li.is-in-view > div {
+    animation: process-step-arrival 260ms ease-out both;
+  }
+}
+
+@keyframes process-step-arrival {
+  from { transform: translateY(6px); }
+  to { transform: translateY(0); }
+}
+
 .materials-examples, .business-panel, form {
   border-radius: 12px;
 }
