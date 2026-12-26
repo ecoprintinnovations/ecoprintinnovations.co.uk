@@ -49,7 +49,8 @@ const internalLinkIssues = Object.entries(htmlByFile).flatMap(([file, source]) =
   Array.from(source.matchAll(/<a\b[^>]*\bhref=(['"])(.*?)\1/gi)).flatMap((match) => {
     const href = match[2];
     if (/^(?:https?:|mailto:|tel:|javascript:)/i.test(href)) return [];
-    const [rawPath, fragment] = href.split("#", 2);
+    const [pathname, fragment] = href.split("#", 2);
+    const [rawPath, search] = pathname.split("?", 2);
     const targetFile = !rawPath
       ? file
       : rawPath === "/"
@@ -57,6 +58,10 @@ const internalLinkIssues = Object.entries(htmlByFile).flatMap(([file, source]) =
         : decodeURIComponent(rawPath.replace(/^\//, ""));
     const target = htmlByFile[targetFile];
     if (!target) return [`${file}: missing target ${href}`];
+    const service = new URLSearchParams(search).get("service");
+    if (service && !target.includes(`data-topic="${service}"`)) {
+      return [`${file}: missing quote topic ${service}`];
+    }
     if (fragment && !new RegExp(`\\bid=["']${fragment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["']`).test(target)) {
       return [`${file}: missing fragment ${href}`];
     }
@@ -78,7 +83,30 @@ const schemaTypes = new Set(
   }),
 );
 
+const salesPages = [
+  "index.html", "b2b-solutions.html", "contact.html", "materials-selection.html",
+  "product-design-prototyping.html", "small-batch-manufacturing.html",
+];
+const commercialPages = salesPages.map((file) => htmlByFile[file]);
+const serviceSchemas = salesPages.filter((file) => !["index.html", "contact.html"].includes(file))
+  .map((file) => {
+    const source = htmlByFile[file];
+    const json = source.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+    const schema = json && JSON.parse(json[1]);
+    return schema && schema["@type"] === "Service" &&
+      schema.provider?.["@id"] === "https://ecoprintinnovations.co.uk/#business" &&
+      schema.url === "https://ecoprintinnovations.co.uk/" + file &&
+      source.includes(`rel="canonical" href="${schema.url}"`);
+  });
 const checks = [
+  ["service schema uses the business and canonical page", serviceSchemas.every(Boolean)],
+  ["commercial pages retain a quote and retail route", commercialPages.every((source) =>
+    source.includes("Request a quote") && source.includes('href="https://www.ebay.co.uk/str/ecoprintinnovations"'))],
+  ["enquiries retain required fields, consent, file links and the honeypot", [html, htmlByFile["contact.html"]].every((source) =>
+    ["first_name", "surname", "email", "description", "service", "consent"].every((field) =>
+      new RegExp(`name="${field}"[^>]*\\brequired\\b`).test(source)) &&
+      source.includes('name="botcheck"') && source.includes('name="file_link" type="url"') &&
+      source.includes('name="quantity"') && source.includes('name="redirect"'))],
   ["all static HTML has no obvious placeholders", !placeholderPattern.test(allHtml)],
   ["all dynamic year fallbacks show 2026", yearIssues.length === 0],
   ["year script updates every data-year element", js.includes("querySelectorAll('[data-year]')")],
@@ -88,7 +116,9 @@ const checks = [
   ["homepage describes all five capabilities", ["Solve the problem", "Design the solution", "Choose the materials", "Prototype and refine", ">Manufacture<"].every((label) => html.includes(label))],
   ["project routes match selectable topics", Array.from(html.matchAll(/data-project="([^"]+)"/g), (match) => match[1]).every((topic) => html.includes(`<option>${topic}</option>`)) && Array.from(html.matchAll(/data-project=/g)).length === 5],
   ["impact reporting is accessible on its policy page", sustainabilityHtml.includes("2025 Impact Reporting") && sustainabilityHtml.includes("not published because the underlying measurements have not been independently assured")],
-  ["B2B page preserves the responsive material comparison", businessHtml.includes('class="material-table"') && css.includes(".material-table td::before")],
+  ["B2B page preserves the responsive material comparison", businessHtml.includes('class="material-table"') &&
+    businessHtml.includes("homepage-development.css") &&
+    fs.readFileSync(path.join(root, "assets/css/homepage-development.css"), "utf8").includes(".material-table td::before")],
   ["B2B FAQ covers files lead times limitations and NDAs", ["Which file formats", "typical lead times", "safety-critical parts", "work under an NDA"].every((label) => businessHtml.includes(label))],
   ["homepage schema includes Organization LocalBusiness and Service", ["Organization", "LocalBusiness", "Service"].every((type) => schemaTypes.has(type))],
   ["all pages have one h1 and logical heading levels", headingIssues.length === 0],

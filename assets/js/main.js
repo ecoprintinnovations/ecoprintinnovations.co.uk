@@ -13,12 +13,36 @@
     btn.addEventListener('click', function () {
       var expanded = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!expanded));
-      menu.classList.toggle('open');
+      menu.classList.toggle('open', !expanded);
     });
 
     menu.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', closeMenu);
     });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.classList.contains('open')) {
+        closeMenu();
+        btn.focus();
+      }
+    });
+
+    function dismissOutsideMenu(event) {
+      if (!menu.contains(event.target) && !btn.contains(event.target)) closeMenu();
+    }
+    document.addEventListener('click', dismissOutsideMenu);
+    document.addEventListener('focusin', dismissOutsideMenu);
+    window.matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
+  }
+
+  var service = document.querySelector('#service');
+  if (service) {
+    // Only accept a known service label. Keep restored form selections on Back.
+    var topic = new URLSearchParams(window.location.search).get('service');
+    var choice = Array.from(service.options).find(function (option) {
+      return topic && option.dataset.topic === topic;
+    });
+    if (choice && !service.selectedIndex) choice.selected = true;
   }
 
   function syncHeader() {
@@ -67,31 +91,35 @@
 
     form.addEventListener('submit', async function (event) {
       event.preventDefault();
-      if (!form.reportValidity()) return;
+      if (submitButton.disabled || !form.reportValidity()) return;
 
       var defaultLabel = submitButton.getAttribute('data-submit-label') || submitButton.textContent;
       submitButton.disabled = true;
       submitButton.textContent = 'Sending...';
       status.className = 'form-status is-visible';
-      status.textContent = 'Sending your feasibility request...';
+      status.textContent = 'Sending your quote request…';
 
       try {
+        var data = new FormData(form);
+        // Only the native, no-JavaScript submission uses the thank-you redirect.
+        data.delete('redirect');
         var response = await fetch(form.action, {
           method: 'POST',
-          body: new FormData(form),
+          body: data,
+          signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined,
           headers: { Accept: 'application/json' }
         });
-        var result = await response.json().catch(function () { return {}; });
-        if (!response.ok || result.success === false) {
+        var result = await response.json();
+        if (!response.ok || result.success !== true) {
           throw new Error(result.message || 'The form service did not accept the request.');
         }
 
         form.reset();
         status.className = 'form-status is-visible is-success';
-        status.textContent = 'Thank you. Your feasibility request has been received. We will review the brief and respond by email.';
+        status.textContent = 'Thank you. Your quote request has been sent. We’ll review the details and reply by email.';
       } catch (error) {
         status.className = 'form-status is-visible is-error';
-        status.textContent = 'We could not send your request. Please check your connection and try again. Your entered details have been kept.';
+        status.textContent = 'We couldn’t confirm that your request was sent. Your details are still here. Check your connection before trying again.';
       } finally {
         submitButton.disabled = false;
         submitButton.textContent = defaultLabel;

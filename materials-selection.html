@@ -11,41 +11,89 @@
   <meta property="og:description" content="Practical materials advice from Eco Print Innovations in Cheshire. Compare strength, flexibility, heat, weather exposure, finish and cost for your part."/>
   <meta property="og:url" content="https://ecoprintinnovations.co.uk/materials-selection.html"/>
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96"/>
-  <link rel="stylesheet" href="/assets/css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&amp;display=swap" />
+    <link rel="stylesheet" href="/assets/css/homepage.css?v=workshop" />
+    <link rel="stylesheet" href="/assets/css/homepage-development.css?v=workshop" />
+    <link rel="stylesheet" href="/assets/css/homepage-studio.css?v=workshop" />
+  <meta property="og:image" content="https://ecoprintinnovations.co.uk/images/example-knob.webp"/>
+  <meta property="og:image:alt" content="Illustration of a broken knob beside an example replacement"/>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://ecoprintinnovations.co.uk/materials-selection.html#service",
+    "name": "Materials selection",
+    "url": "https://ecoprintinnovations.co.uk/materials-selection.html",
+    "provider": {
+      "@type": "LocalBusiness",
+      "@id": "https://ecoprintinnovations.co.uk/#business",
+      "name": "Eco Print Innovations",
+      "url": "https://ecoprintinnovations.co.uk/"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "United Kingdom"
+    }
+  }
+  </script>
 </head>
-<body class="future-shell">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" data-site-header>
-    <div class="container nav-wrap">
-      <a class="logo logo-brand" href="/" aria-label="Eco Print Innovations home"><img src="/images/logo-brand.webp" width="500" height="500" alt="Eco Print Innovations"/></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>Menu</button>
-      <nav id="site-nav" class="nav-links" data-nav aria-label="Primary">
-        <a href="/">Home</a>
-        <a href="/b2b-solutions.html">Services</a>
-        <a class="btn btn-primary" href="/contact.html#send-brief">Discuss your project</a>
-      </nav>
-    </div>
-  </header>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Eco Print Innovations home">
+          <img src="/images/logo-brand.webp" width="58" height="58" alt="Eco Print Innovations" />
+          <span>ECO PRINT<small>INNOVATIONS</small></span>
+        </a>
+        <button class="menu-toggle" type="button" data-nav-toggle aria-expanded="false"
+          aria-label="Menu" aria-controls="navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+        <nav id="navigation" data-nav aria-label="Main navigation">
+          <a href="/#possibilities">Services</a>
+          <a href="/#process">How it works</a>
+          <a href="/#materials">Materials</a>
+          <a href="/#business">For businesses</a>
+        </nav>
+        <a class="button button-small" href="/contact.html?service=materials#send-brief">Request a quote <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
   <main id="main">
-    <section class="section">
-      <div class="container section-intro">
-        <span class="kicker">Materials expertise</span>
-        <h1>Materials selection for practical parts</h1>
-        <p>The right material depends on the job. We help you weigh strength, flexibility, heat, weather exposure, finish and cost, then apply those choices to the design and prototype.</p>
-        <a class="btn btn-primary" href="/contact.html#send-brief">Discuss your project</a>
+    <section class="hero-band" aria-labelledby="page-title">
+      <div class="container hero service-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="line"></span> Frodsham, Cheshire, UK</p>
+          <h1 id="page-title">Materials advice for <em>working parts.</em></h1>
+          <p class="hero-description">A clip has to flex. A bracket needs to hold its shape. Tell us about the loads, heat and wear your part will face. We’ll help you weigh up material, finish and cost.</p>
+          <div class="hero-actions">
+            <a class="button" href="/contact.html?service=materials#send-brief">Request a quote <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="/b2b-solutions.html#materials">Compare materials <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="workbench">
+          <img src="/images/example-knob.webp" width="1536" height="1024" fetchpriority="high" alt="A broken knob beside an example replacement" />
+          <figcaption>
+            <span>Illustrative example</span>
+            <strong>Replacing a broken fitting</strong>
+          </figcaption>
+        </figure>
       </div>
     </section>
-    <section class="section" aria-label="What we can help with">
+    <section class="section" id="scope" aria-label="What we can help with">
       <div class="container capability-grid">
-        <article class="capability-card"><h2>Let the operating conditions lead</h2><p>For an outdoor bracket, the key questions might be sunlight, weather, stiffness and load at the fixings. A flexible cover may need to grip, resist wear and stretch into place.</p></article>
-        <article class="capability-card"><h2>Consider the material and the design together</h2><p>Wall thickness, fasteners and part geometry can affect performance as much as the choice of material. We can review those trade-offs and discuss how to check them with a sample or prototype.</p></article>
+        <article class="capability-card"><h2>Where will the part be used?</h2><p>For an outdoor bracket, the key questions might be sunlight, weather, stiffness and load at the fixings. A flexible cover may need to grip, resist wear and stretch into place.</p></article>
+        <article class="capability-card"><h2>Check the design too</h2><p>Wall thickness, fasteners and part geometry can affect performance as much as the choice of material. We can review those trade-offs and discuss how to check them with a sample or prototype.</p></article>
         <article class="capability-card"><h2>Compare suitable options</h2><p>We can discuss options such as PLA, PETG, ASA and TPU where additive manufacture fits the project. Suitability depends on the specific material grade, design and use. <a href="/b2b-solutions.html#materials">See our indicative material comparison</a>.</p></article>
       </div>
     </section>
     <section class="section brief-section" aria-labelledby="brief-title">
       <div class="container brief-panel">
         <div><h2 id="brief-title">What to share with us</h2><p>Tell us where the part will be used, what loads or temperatures it may see, what finish you need and which properties are most important.</p></div>
-        <div class="brief-actions"><a class="btn btn-primary" href="/contact.html#send-brief">Send a brief</a></div>
+        <div class="brief-actions"><a class="button button-light" href="/contact.html?service=materials#send-brief">Request a quote</a></div>
       </div>
     </section>
     <section class="section" aria-labelledby="related-title">
@@ -59,7 +107,38 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="container legal"><p>Eco Print Innovations Ltd · Frodsham, Cheshire, UK · <a href="/privacy-policy.html">Privacy policy</a></p></div></footer>
-  <script src="/assets/js/main.js" defer></script>
+  <footer>
+      <div class="container footer-top">
+        <a class="brand" href="/" aria-label="Eco Print Innovations home"
+          ><img
+            src="/images/logo-brand.webp"
+            alt="Eco Print Innovations"
+            width="58"
+            height="58"
+          /><span>ECO PRINT<small>INNOVATIONS</small></span></a
+        >
+        <p>
+          Design, materials and rapid manufacturing.<br />Made around your needs
+          in Frodsham, Cheshire, UK.
+        </p>
+        <a class="text-link shop-link" href="https://www.ebay.co.uk/str/ecoprintinnovations">Shop ready-made products on eBay <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="container footer-bottom">
+        <span
+          >© <span data-year>2026</span> Eco Print Innovations Ltd. · Company
+          no. 15798980</span
+        >
+        <div>
+          <a href="/privacy-policy.html">Privacy</a
+          ><a href="/refund-and-returns-policy.html">Returns</a
+          ><a href="/shipping-policy.html">Shipping</a
+          ><a href="/terms-of-service.html">Terms</a
+          ><a id="impact" href="/sustainability-policy.html#impact"
+            >Sustainability</a
+          >
+        </div>
+      </div>
+    </footer>
+  <script src="/assets/js/main.js?v=workshop" defer></script>
 </body>
 </html>
